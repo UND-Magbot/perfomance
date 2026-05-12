@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>악기 연주 로봇 </title>
+        <link href="../css/style.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap" rel="stylesheet">
+    </head>
+    <body class="page1">
+      <!-- <button class="back" onclick="location.href='select1.html'"><img src="../images/back.png"/></button> -->
+      <audio id="introAudio" src="../videos/music_crocodile.mp3"></audio>
+      <div class="song-container">
+        <div class="song-info">
+          <img src="../images/crocodile.png" alt="곡 이미지" class="song-cover">
+          <div class="song-text">
+            <h1 class="song-title">
+              <img src="../images/cd.png" class="cd-icon" alt="CD 아이콘">
+              악어떼
+            </h1>
+            <p class="song-description"><b>동요</b><br>많은 악어들이 한자리에 모여 노래 부르고 춤추며 신나게 노는 모습을 표현한 동요</p>
+          </div>
+        </div>
+        <div class="lyrics-box">
+          <!-- <h2>🎵 가사</h2> -->
+          <div class="lyrics-scroll" id="lyrics-box">
+            <p data-time="0">반주중</p>
+            <p data-time="10">정글숲을 지나서 가자</p>
+            <p data-time="15">엉금엉금 기어서 가자</p>
+            <p data-time="20">늪지대가 나타나면은</p>
+            <p data-time="24">악어떼가 나올라 악어떼!</p>
+            <p data-time="28">반주중</p>
+            <p data-time="36">정글숲을 지나서 가자</p>
+            <p data-time="41">엉금엉금 기어서 가자</p>
+            <p data-time="46">늪지대가 나타나면은</p>
+            <p data-time="50">악어떼가 나올라 악어떼!</p>
+
+          </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        const video = document.getElementById("introAudio");
+        const lyrics = document.querySelectorAll("#lyrics-box p");
+
+        video.addEventListener("timeupdate", () => {
+          const currentTime = video.currentTime;
+
+          lyrics.forEach((line, idx) => {
+            const lineTime = parseFloat(line.dataset.time);
+            const nextTime = idx < lyrics.length - 1 ? parseFloat(lyrics[idx + 1].dataset.time) : Infinity;
+
+            if (currentTime >= lineTime && currentTime < nextTime) {
+              line.classList.add("active");
+              line.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else {
+              line.classList.remove("active");
+            }
+          });
+        });
+      </script>
+      <script src="../JS/music_move_crocodile.js"></script>
+      <script>
+        // 볼륨 동기화
+        window.addEventListener('DOMContentLoaded', () => {
+          const savedVolume = localStorage.getItem('appVolume');
+
+          if (savedVolume !== null) {
+            const volume = parseFloat(savedVolume);
+            const introAudio = document.getElementById('introAudio');
+
+            if (introAudio) {
+              introAudio.volume = volume;
+            }
+
+            setTimeout(() => {
+              introAudio.play();
+            }, 0)
+          }
+        });
+      </script>
+    </body>
+</html>
+    

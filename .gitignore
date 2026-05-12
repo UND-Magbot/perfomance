@@ -1,0 +1,26 @@
+# Node / Electron
+node_modules/
+
+# Build output (대용량 인스톨러 포함되어 GitHub 100MB 제한 초과 위험)
+dist/
+
+# Logs (자동 저장 위치는 ~/performance_logs/지만 만일을 위해 추가)
+performance_logs/
+*.log
+
+# Local data
+notes.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp

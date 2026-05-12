@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>악기 연주 로봇</title>
+        <link href="../css/style.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap" rel="stylesheet">
+    </head>
+    <body class="page2">
+        <div class="top-banner">
+            악기를 직접 눌러 연주해 보세요!
+            <span id="loading-text" class="loading-spinner" style="display: none;">
+                로봇이 연주 중입니다
+            <span class="spinner"></span>
+            </span>
+        </div>
+        <div id="overlay"></div>
+        <div id="popup" class="popup">연주가 완료되었습니다!</div>
+        <button class="back" onclick="location.href='select.html'"><img src="../images/back.png"/></button>
+        <button class="play" id="play-button"><img src="../images/playbtn.png"/></button>
+        <div class="keyboard-wrapper">
+            <div class="note_box" ></div>
+            <div class="note" id="note-display1" style="left: 800px; top: 130px;"></div>
+            <div class="note" id="note-display2" style="left: 900px; top: 130px;"></div>
+            <div class="note" id="note-display3" style="left: 1000px; top: 130px;"></div>
+            <div class="note" id="note-display4" style="left: 1100px; top: 130px;"></div>
+            <div class="note" id="note-display5" style="left: 1200px; top: 130px;"></div>
+            <div class="note" id="note-display6" style="left: 1300px; top: 130px;"></div>
+
+            <div class="note" id="note-display7" style="left: 800px; top: 330px;"></div>
+            <div class="note" id="note-display8" style="left: 900px; top: 330px;"></div>
+            <div class="note" id="note-display9" style="left: 1000px; top: 330px;"></div>
+            <div class="note" id="note-display10" style="left: 1100px; top: 330px;"></div>
+            <div class="note" id="note-display11" style="left: 1200px; top: 330px;"></div>
+            <div class="note" id="note-display12" style="left: 1300px; top: 330px;"></div>
+
+            <!-- 건반 키 -->
+            <div class="key" id="도" style="left: 585px; top: 630px;"><span class="key_text" >도</span></div>
+            <div class="key" id="레" style="left: 670px; top: 630px;"><span class="key_text" >레</span></div>
+            <div class="key" id="미" style="left: 754px; top: 630px;"><span class="key_text" >미</span></div>
+            <div class="key" id="파" style="left: 838px; top: 630px;"><span class="key_text" >파</span></div>
+            <div class="key" id="솔" style="left: 925px; top: 630px;"><span class="key_text" >솔</span></div>
+            <div class="key" id="라" style="left: 1012px; top: 630px;"><span class="key_text" >라</span></div>
+            <div class="key" id="시" style="left: 1096px; top: 630px;"><span class="key_text" >시</span></div>
+            <div class="key" id="도2" style="left: 1178px; top: 630px;"><span class="key_text" >도</span></div>
+            <!--흑검 키-->
+            <div class="key_b" id="도#" style="left: 638px; top: 630px;"><span class="key_b_text" >도#</span></div>
+            <div class="key_b" id="레#" style="left: 733px; top: 630px;"><span class="key_b_text" >레#</span></div>
+            <div class="key_b" id="파#" style="left: 886px; top: 630px;"><span class="key_b_text" >파#</span></div>
+            <div class="key_b" id="솔#" style="left: 982px; top: 630px;"><span class="key_b_text" >솔#</span></div>
+            <div class="key_b" id="라#" style="left: 1077px; top: 630px;"><span class="key_b_text" >라#</span></div>
+            <div class="key_b" id="도#2" style="left: 1229px; top: 630px;"><span class="key_b_text" >도#</span></div>
+            <!-- <div class="key_b" id="레#" style="left: 1302px; top: 630px;"><span class="key_b_text" >레#</span></div> -->
+
+            <!-- 필요에 따라 계속 추가 -->
+          </div>
+        <div class="drum2" id = "red" style="left: 47px; top: 424px;"><span class="drum_text" >크러쉬</span></div>
+        <div class="drum2" id = "puple" style="left: 699px; top: 239px;"><span class="drum_text" >라이드</span></div>
+        <div class="drum2" id = "orange" style="left: 220px; top: 533px;"><span class="drum_text" >하이햇</span></div>
+        <div class="drum2" id = "yellow" style="left: 417px; top: 476px;"><span class="drum_text" >탐1</span></div>
+        <div class="drum2" id = "gray" style="left: 616px; top: 417px;"><span class="drum_text" >탐2</span></div>
+        <div class="drum2" id = "green" style="left: 483px; top: 669px;"><span class="drum_text" >림샷</span></div>
+        <div class="drum" id = "indigo" style="left: 142px; top: 730px;"><span class="drum_text" >스네어</span></div>
+        <div class="drum" id = "blue" style="left: 765px; top: 550px;"><span class="drum_text" >탐3</span></div>
+
+        
+
+        <script src="../JS/keboard.js"></script>
+
+    </body>
+</html>
+    

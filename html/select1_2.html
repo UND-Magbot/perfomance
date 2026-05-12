@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>악기 연주 로봇 </title>
+        <link href="../css/style.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap" rel="stylesheet">
+    </head>
+    <body class="page1">
+      <!-- <button class="back" onclick="location.href='select1.html'"><img src="../images/back.png"/></button> -->
+      <audio id="introAudio" src="../videos/babyshark_v4.mp3" preload="auto"></audio>
+      <div class="song-container">
+        <div class="song-info">
+          <img src="../images/babyshark_img.png" alt="곡 이미지" class="song-cover">
+          <div class="song-text">
+            <h1 class="song-title">
+              <img src="../images/cd.png" class="cd-icon" alt="CD 아이콘">
+              아기 상어 
+            </h1>
+            <p class="song-description"><b>핑크퐁</b><br>귀여운 상어 가족과 함께하는 신나는 리듬!</p>
+          </div>
+        </div>
+        <div class="lyrics-box">
+          <!-- <h2>🎵 가사</h2> -->
+          <div class="lyrics-scroll" id="lyrics-box">
+            <p data-time="0">아기 상어 뚜 루룻 뚜루</p>
+            <p data-time="2.5">귀여운 뚜 루룻 뚜루</p>
+            <p data-time="5">바닷속 뚜 루룻 뚜루</p>
+            <p data-time="7.5">아기 상어!</p>
+
+            <p data-time="10">엄마 상어 뚜 루룻 뚜루</p>
+            <p data-time="12.5">어여쁜 뚜 루룻 뚜루</p>
+            <p data-time="15">바닷속 뚜 루룻 뚜루</p>
+            <p data-time="17.5">엄마 상어!</p>
+
+            <p data-time="20">아빠 상어 뚜 루룻 뚜루</p>
+            <p data-time="22.5">힘이 센 뚜 루룻 뚜루</p>
+            <p data-time="25">바닷속 뚜 루룻 뚜루</p>
+            <p data-time="27.5">아빠 상어!</p>
+
+            <p data-time="30">할머니 상어 뚜 루룻 뚜루</p>
+            <p data-time="32.5">자상한 뚜 루룻 뚜루</p>
+            <p data-time="35">바닷속 뚜 루룻 뚜루</p>
+            <p data-time="37.5">할머니 상어!</p>
+
+            <p data-time="40">할아버지 상어 뚜 루룻 뚜루</p>
+            <p data-time="42.5">멋있는 뚜 루룻 뚜루</p>
+            <p data-time="45">바닷속 뚜 루룻 뚜루</p>
+            <p data-time="47.5">할아버지 상어!</p>
+
+            <p data-time="50">우리는 뚜 루룻 뚜루</p>
+            <p data-time="52.5">바다의 뚜 루룻 뚜루</p>
+            <p data-time="55">사냥꾼 뚜 루룻 뚜루</p>
+            <p data-time="57.5">상어가족!</p>
+
+            <p data-time="60">상어다 뚜 루룻 뚜루</p>
+            <p data-time="62">도망쳐 뚜 루룻 뚜루</p>
+            <p data-time="64">도망쳐 뚜 루룻 뚜루</p>
+            <p data-time="66">숨자 으악!</p>
+
+            <p data-time="72">살았다 뚜 루룻 뚜루</p>
+            <p data-time="74.5">살았다 뚜 루룻 뚜루</p>
+            <p data-time="77">오늘도 뚜 루룻 뚜루</p>
+            <p data-time="79.5">살았다 휴!</p>
+
+            <p data-time="82">신난다 뚜 루룻 뚜루</p>
+            <p data-time="84.5">신난다 뚜 루룻 뚜루</p>
+            <p data-time="87">춤을 춰 뚜 루룻 뚜루</p>
+            <p data-time="89.5">노래 끝! 오예</p>
+          </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        const video = document.getElementById("introAudio");
+        const lyrics = document.querySelectorAll("#lyrics-box p");
+
+        video.addEventListener("timeupdate", () => {
+          const currentTime = video.currentTime;
+
+          lyrics.forEach((line, idx) => {
+            const lineTime = parseFloat(line.dataset.time);
+            const nextTime = idx < lyrics.length - 1 ? parseFloat(lyrics[idx + 1].dataset.time) : Infinity;
+
+            if (currentTime >= lineTime && currentTime < nextTime) {
+              line.classList.add("active");
+              line.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else {
+              line.classList.remove("active");
+            }
+          });
+        });
+      </script>
+      <script src="../JS/music_move_babyshark.js"></script>
+      <script>
+        // 볼륨 동기화
+        window.addEventListener('DOMContentLoaded', () => {
+          const savedVolume = localStorage.getItem('appVolume');
+
+          if (savedVolume !== null) {
+            const volume = parseFloat(savedVolume);
+            const introAudio = document.getElementById('introAudio');
+
+            if (introAudio) {
+              introAudio.volume = volume;
+            }
+
+            setTimeout(() => {
+              introAudio.play();
+            }, 1200)
+          }
+        });
+      </script>
+    </body>
+</html>
+    

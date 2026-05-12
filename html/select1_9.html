@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>악기 연주 로봇 </title>
+        <link href="../css/style.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap" rel="stylesheet">
+    </head>
+    <body class="page1">
+      <!-- <button class="back" onclick="location.href='select1.html'"><img src="../images/back.png"/></button> -->
+      <audio id="introAudio" src="../videos/sunset.mp3"></audio>
+      <div class="song-container">
+        <div class="song-info">
+          <img src="../images/sunset.png" alt="곡 이미지" class="song-cover">
+          <div class="song-text">
+            <h1 class="song-title">
+              <img src="../images/cd.png" class="cd-icon" alt="CD 아이콘">
+              붉은노을
+            </h1>
+            <p class="song-description"><b>이문세</b><br>설명</p>
+          </div>
+        </div>
+        <div class="lyrics-box">
+          <!-- <h2>🎵 가사</h2> -->
+          <div class="lyrics-scroll" id="lyrics-box">
+            <p data-time="0">반주중</p>
+            <p data-time="17">붉게 물든 노을 바라보면 슬픈 그대 얼굴 생각이나</p>
+            <p data-time="26">고개 숙이네 눈물 흘러 아무 말 할 수가 없지만</p>
+            <p data-time="34">난 너를 사랑하네 이세상은 너 뿐이야</p>
+            <p data-time="41">소리쳐 부르지만 저 대답 없는 노을만 붉게 타는데</p>
+            <p data-time="50">그 세월 속에 잊어야할 기억들이 다시 생각나면</p>
+            <p data-time="61">눈감아요 소리 없이 그 이름 불러요</p>
+            <p data-time="68">아름다웠던 그대모습 다시 볼 수 없는 것 알아요</p>
+            <p data-time="78">후회 없어 저 타는 노을 붉은 노을 처럼</p>
+            <p data-time="85">난 너를 사랑하네 이 세상은 너뿐이야</p>
+            <p data-time="93">소리쳐 부르지만 저 대답 없는 노을만 붉게 타는데</p>
+            <p data-time="101">반주중</p>
+            <p data-time="119">어디로 갔을까 사랑하던 슬픈 그대얼굴 보고싶어</p>
+            <p data-time="128">깊은 사랑 후회 없어 저 타는 붉은 노을 처럼</p>
+            <p data-time="136">난 너를 사랑하네 이 세상은 너 뿐이야</p>
+            <p data-time="144">소리쳐 부르지만 저 대답 없는 노을만 붉게 타는데</p>
+            <p data-time="154">그 세월 속에 잊어야할 기억들이 다시 생각나면</p>
+            <p data-time="163">눈감아요 소리 없이 그 이름 불러요</p>
+            <p data-time="170">아름다웠던 그대모습 다시 볼 수 없는 것 알아요</p>
+            <p data-time="180">후회 없어 저 타는 노을 붉은 노을 처럼</p>
+            <p data-time="187">난 너를 사랑하네 이 세상은 너뿐이야</p>
+            <p data-time="195">소리쳐 부르지만 저 대답 없는 노을만 붉게 타는데</p>
+            <p data-time="203">난 너를 사랑하네 이 세상은 너뿐이야</p>
+            <p data-time="211">소리쳐 부르지만 저 대답 없는 노을만 붉게 타는데</p>
+
+
+            
+
+
+
+          </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        const video = document.getElementById("introAudio");
+        const lyrics = document.querySelectorAll("#lyrics-box p");
+
+        video.addEventListener("timeupdate", () => {
+          const currentTime = video.currentTime;
+
+          lyrics.forEach((line, idx) => {
+            const lineTime = parseFloat(line.dataset.time);
+            const nextTime = idx < lyrics.length - 1 ? parseFloat(lyrics[idx + 1].dataset.time) : Infinity;
+
+            if (currentTime >= lineTime && currentTime < nextTime) {
+              line.classList.add("active");
+              line.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else {
+              line.classList.remove("active");
+            }
+          });
+        });
+      </script>
+      <script src="../JS/music_move_sunset.js"></script>
+      <script>
+        // 볼륨 동기화
+        window.addEventListener('DOMContentLoaded', () => {
+          const savedVolume = localStorage.getItem('appVolume');
+
+          if (savedVolume !== null) {
+            const volume = parseFloat(savedVolume);
+            const introAudio = document.getElementById('introAudio');
+
+            if (introAudio) {
+              introAudio.volume = volume;
+            }
+
+            setTimeout(() => {
+              introAudio.play();
+            }, 0)
+          }
+        });
+      </script>
+    </body>
+</html>
+    

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>악기 연주 로봇 </title>
+        <link href="../css/style.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap" rel="stylesheet">
+    </head>
+    <body class="page1">
+      <button class="settings-icon" id="settings-button"><img src="../images/setting2.png"/></button>
+      <div id="settings-modal" class="modal">
+        <div class="modal-content">
+          <span class="close-button" id="close-settings">&times;</span>
+          <h2>설정</h2>
+      
+          <div class="volume-wrapper">
+            <label for="volume-slider">🔊 볼륨 조절</label>
+            <div class="slider-container">
+              <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+            </div>
+            <div id="volume-popup" class="volume-popup-in-modal">50%</div>
+          </div>
+          <!-- <div class="volume-wrapper">
+            <label for="volume-slider">로봇 전원</label>
+            <div class="slider-container">
+              <button class="robotpowerbtn" id="robotpowerbtn" onclick="toggleRobotPower()">OFF</button>
+            </div>
+           
+          </div> -->
+          <div class="volume-wrapper">
+            <label for="volume-slider">홈 위치</label>
+            <div class="slider-container">
+              <button class="robothomebtn" id="robothomebtn" onclick="toggleRobotHome()">홈 위치</button>
+            </div>
+
+          </div>
+
+          <div class="volume-wrapper">
+            <label>프로그램 종료</label>
+            <div class="slider-container">
+              <button class="exitbtn" id="exitbtn" onclick="exitApp()">종료</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="container">
+        <div class="title rainbow-curve">
+          <span class="red">악</span>
+          <span class="orange">기</span>
+          <span class="yellow">연</span>
+          <span class="green">주</span>
+          <span class="blue">하</span>
+          <span class="purple">는</span>
+          <span class="navy">로</span>
+          <span class="pink">봇</span>
+        </div>
+        <button class="btn" onclick="location.href='select.html'">시작하기</button>
+      </div>
+      <div class="bouncer bounce" style="top: 100px; left: 200px;  animation-delay: 0s;"><img src="../images/icon1.png"/></div>
+      <div class="bouncer bounce" style="top: 700px; left: 100px;  animation-delay: 0.2s;"><img src="../images/icon2.png"/></div>
+      <div class="bouncer bounce"style="top: 900px; left: 1400px;  animation-delay: 1s;"><img src="../images/icon3.png"/></div>
+      <div class="bouncer bounce" style="top: 50px; left: 1500px; animation-delay: 0.3s;"><img src="../images/icon5.png"/></div>
+      <div class="bouncer bounce" style="top: 200px; left: 950px;  animation-delay: 0.4s;"><img src="../images/icon4.png"/></div>
+
+      <div class="cloud" style="top: 160px; left: 350px;"><img src="../images/cloud.png"/></div>
+      <div class="cloud" style="top: 700px; left: 1500px;"><img src="../images/cloud.png"/></div>
+
+      <div class="music" style="top: 320px; left: 420px;"><img src="../images/Guitar.png"></div>
+      <div class="music" style="top: 470px; left: 1370px;"><img src="../images/piano.png"></div>
+
+      <script src="../JS/main.js"></script>
+    </body>
+</html>
+    
